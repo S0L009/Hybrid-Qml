@@ -1,0 +1,19 @@
+{
+    "DATASET_PATH" : "./Alzheimer_dataset/AugmentedAlzheimerDataset/",
+
+    "MODELS_PATH" : "models/models_Iter2",
+    
+
+    "LOAD_CHECKPOINT" : false,
+    "CHECKPOINT_EPOCH": 25,
+
+    "NUM_WORKERS" : 4,
+    "PREFETCH_FACTOR" : 3,
+
+    "EPOCHS" : 25,
+    "BATCH_SIZE" : 32,
+    "LEARNING_RATE" : 0.001,
+
+
+    "LR_SCHEDULER": "cosine"
+}
