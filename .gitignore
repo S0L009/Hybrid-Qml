@@ -2,3 +2,6 @@ models/
 Alzheimer_dataset/
 codes4u.zip
 wandb/
+.gitignore
+__pycache__/
+.DS_Store
