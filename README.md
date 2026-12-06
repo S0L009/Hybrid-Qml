@@ -60,13 +60,13 @@ flowchart TD
 
 ### Quantum Circuit Configuration
 
-  Parameter            Configuration
-  -------------------- ---------------------------------------
-  Number of qubits     8
-  Variational blocks   3
-  Rotation gates       RX, RY, RZ
-  Entanglement         CNOT gates between consecutive qubits
-  Random seed          42
+| Parameter | Configuration |
+|---|---|
+| Number of qubits | 8 |
+| Variational blocks | 3 |
+| Rotation gates | RX, RY, RZ |
+| Entanglement | CNOT gates between consecutive qubits |
+| Random seed | 42 |
 
 The quantum circuit maps the classical feature vector into a quantum
 state, applies trainable rotations and entangling operations, and
@@ -85,13 +85,13 @@ including:
 
 The dataset used in our experiments contains the following image counts:
 
-  Class                  Number of images
-  -------------------- ------------------
-  Non-Demented                      9,600
-  Very Mild Demented                8,960
-  Mild Demented                     8,960
-  Moderate Demented                 6,464
-  **Total**                    **33,984**
+| Class | Number of Images |
+|---|---:|
+| Non-Demented | 9,600 |
+| Very Mild Demented | 8,960 |
+| Mild Demented | 8,960 |
+| Moderate Demented | 6,464 |
+| **Total** | **33,984** |
 
 Images are resized, converted to grayscale, and normalized before being
 passed to the model.
@@ -107,13 +107,13 @@ decision-tree predictions combined through majority voting.
 
 We used the following parameters for the Random Forest baseline:
 
-  Parameter              Value
-  ---------------------- ----------
-  Number of estimators   100
-  Maximum depth          23
-  Criterion              Entropy
-  Maximum features       `sqrt`
-  Class weight           Balanced
+| Parameter | Value |
+|---|---|
+| Number of estimators | 100 |
+| Maximum depth | 23 |
+| Criterion | Entropy |
+| Maximum features | `sqrt` |
+| Class weight | Balanced |
 
 ## Training Configuration
 
@@ -151,32 +151,9 @@ Forest baseline.
 The hybrid model outperformed the Random Forest baseline on all four
 reported metrics.
 
-The report also presents training and validation loss curves. It
-describes both losses as decreasing over the training period, with
-validation loss falling from approximately 0.42 to 0.06 and training
-loss from approximately 1.1 to 0.06.
+The training and validation loss curves show a consistent decrease in loss throughout the training process. The validation loss decreases from approximately 0.42 to 0.06, while the training loss drops from approximately 1.1 to 0.06.
 
-**Note:** These are the results reported in the project paper. They
-should be interpreted in the context of the dataset composition,
-preprocessing, and evaluation split used in the experiments.
-
-## Web Application and Inference
-
-The trained model is exposed through a web application:
-
--   **Frontend:** Next.js, TypeScript, and Tailwind CSS
--   **Backend:** FastAPI
--   **Inference flow:** The frontend accepts an MRI image upload. The
-    backend decodes the base64-encoded image, applies the required
-    preprocessing, runs model inference, and returns the predicted
-    class.
--   **Prediction:** A softmax layer is applied to the model output, and
-    the class with the highest probability is returned.
--   **API documentation:** FastAPI Swagger UI is available for
-    interactive endpoint testing.
-
-The web interface allows users to upload a brain MRI scan and view the
-predicted Alzheimer's stage.
+**Note:** These values reflect the results obtained in our experiments. They should be considered in the context of the dataset composition, preprocessing steps, and evaluation split used.
 
 ## Technology Stack
 
@@ -188,6 +165,9 @@ predicted Alzheimer's stage.
 | Data processing and Viz    | NumPy, Pandas, Matplotl          |
 | Backend / inference API    | FastAPI                          |
 | Frontend                   | Next.js, TypeScript, Tailwind CSS |
+
+
+The frontend implementation is maintained in a separate repository: [qml-ui](https://github.com/S0L009/qml-ui)
 
 ## Hardware
 
